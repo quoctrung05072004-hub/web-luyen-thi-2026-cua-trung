@@ -1,0 +1,867 @@
+html {
+    scroll-behavior: smooth;
+}
+/* --- Biến màu sắc --- */
+:root {
+    --primary-color: #4CAF50;       /* Xanh lá tươi */
+    --dark-green: #2E7D32;          /* Xanh lá đậm */
+    --text-color: #333333;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+body { background-color: #f4f9f4; color: var(--text-color); line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+
+/* --- Header --- */
+header {
+    background-color: var(--dark-green); /* Header màu đậm để tách biệt */
+    color: var(--white);
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+}
+header .container { display: flex; justify-content: space-between; align-items: center; width: 90%; max-width: 1200px; margin: 0 auto; }
+.logo { font-size: 1.5rem; font-weight: bold; }
+.highlight { color: #FFEB3B; }
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { color: var(--white); font-weight: 500; transition: 0.3s; }
+nav a:hover, nav a.active { color: #FFEB3B; }
+
+/* --- HERO SECTION (Chứa ảnh nền của bạn) --- */
+/* --- Sửa lại khung HERO to nhất bên ngoài --- */
+.hero {
+    position: relative; /* Quan trọng: Giữ video nằm trong khung này */
+    overflow: hidden;   /* Cắt bỏ phần thừa của video */
+    
+    background: #333;   /* Màu nền dự phòng */
+    color: white;
+    padding: 5rem 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.hero h1 { font-size: 3rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 2px; }
+.hero p { font-size: 1.2rem; margin-bottom: 1rem; }
+.hero .sub-text { font-size: 1rem; opacity: 0.9; margin-bottom: 2rem; font-style: italic; }
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #FFEB3B; /* Nút màu vàng nổi bật trên nền xanh */
+    color: var(--dark-green);
+    font-weight: bold;
+    border-radius: 30px;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+.cta-button:hover { background-color: var(--white); transform: scale(1.05); }
+
+/* --- Features Section --- */
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding-bottom: 3rem;
+}
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-top: 4px solid var(--primary-color);
+    transition: 0.3s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.card h3 { color: var(--dark-green); margin-bottom: 1rem; }
+.card a { color: var(--primary-color); font-weight: bold; margin-top: 1rem; display: inline-block; }
+
+/* --- Footer --- */
+footer { background-color: #333; color: #fff; text-align: center; padding: 1.5rem 0; margin-top: auto; }
+/* --- Bổ sung Style cho các trang nội dung --- */
+
+/* 1. Môn học - Grid Layout */
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding-bottom: 3rem;
+}
+.subject-card {
+    text-align: left; /* Căn trái cho dễ đọc nội dung chi tiết */
+}
+.subject-card h3 { margin-bottom: 0.5rem; color: var(--dark-green); }
+.subject-card p { font-size: 0.95rem; color: #555; margin-bottom: 1rem; min-height: 60px; }
+
+/* 2. Tài liệu - List Layout */
+.doc-section {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border-left: 5px solid var(--primary-color);
+}
+.doc-section h3 { margin-bottom: 15px; color: var(--dark-green); border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.doc-list { list-style: none; padding-left: 10px; }
+.doc-list li { margin-bottom: 10px; }
+.doc-list li a { color: #333; display: flex; align-items: center; }
+.doc-list li a:before { content: "📄"; margin-right: 10px; } /* Thêm icon giấy trước link */
+.doc-list li a:hover { color: var(--primary-color); font-weight: bold; transform: translateX(5px); transition: 0.2s; }
+
+/* 3. Lịch học - Table Layout */
+.schedule-container { overflow-x: auto; background: white; border-radius: 10px; box-shadow: var(--shadow); }
+.schedule-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+.schedule-table th, .schedule-table td { border: 1px solid #ddd; padding: 12px; text-align: center; font-size: 0.9rem; }
+.schedule-table th { background-color: var(--primary-color); color: white; }
+.schedule-table .time-slot { background-color: #f1f8e9; font-weight: bold; color: var(--dark-green); width: 100px;}
+.free-time { background-color: #fffde7; color: #fbc02d; font-style: italic; }
+
+/* 4. Ghi chú */
+.note-input-area { display: flex; gap: 10px; margin-bottom: 20px; }
+#noteInput { flex: 1; padding: 15px; border: 1px solid #ccc; border-radius: 5px; height: 80px; font-family: inherit; }
+.btn-add { background: var(--primary-color); color: white; border: none; padding: 0 25px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+.btn-add:hover { background: var(--dark-green); }
+.note-item { background: #fff9c4; padding: 15px; margin-bottom: 10px; border-radius: 5px; border-left: 5px solid #fbc02d; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.delete-btn { background: #ff5252; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; margin-left: 10px; }
+/* --- Sửa lại giao diện khung đếm ngược --- */
+/* --- Cập nhật: Khung đếm ngược dùng VIDEO NỀN --- */
+.countdown-container {
+    /* [QUAN TRỌNG BẬC NHẤT] 2 dòng này là "hàng rào" nhốt video lại */
+    position: relative !important; 
+    overflow: hidden !important; 
+    
+    /* Màu nền dự phòng */
+    background: rgba(0, 0, 0, 0.6) !important;
+    
+    color: #ffffff;
+    /* Kích thước khung (hàng rào) */
+    max-width: 800px !important; 
+    width: 90%; 
+    
+    margin: 10px auto !important; 
+    padding: 25px 20px !important;
+    
+    border-radius: 50px; 
+    border: 2px solid #FFEB3B;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    z-index: 1;
+}
+
+/* --- Style cho Video nền (GIỮ NGUYÊN) --- */
+.video-bg {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: 0;
+    opacity: 0.4; 
+}
+
+/* --- SỬA LẠI KHUNG ĐẾM NGƯỢC (Trong suốt) --- */
+.countdown-container {
+    position: relative;
+    /* [QUAN TRỌNG] Chuyển màu đen đặc (#000) thành trong suốt (rgba) */
+    background: rgba(0, 0, 0, 0.6) !important;
+    
+    color: #ffffff;
+    max-width: 800px !important;
+    width: 90%;
+    margin: 20px auto !important;
+    padding: 25px 20px !important;
+    
+    border-radius: 50px;
+    border: 2px solid #FFEB3B;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    
+    /* [QUAN TRỌNG] Phải cao hơn video (video là 0 thì cái này là 2) */
+    z-index: 2; 
+}
+
+/* --- SỬA LẠI VIDEO NỀN (Để hiện lên) --- */
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+    /* [QUAN TRỌNG] Đổi từ -1 thành 0 để video không bị nền xám che mất */
+    z-index: 0; 
+    
+    opacity: 0.6; /* Độ mờ video */
+}
+
+/* Style lại đồng hồ cho đẹp */
+.timer {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #FFEB3B;
+    margin-top: 10px;
+}
+/* Nút lên đầu trang */
+#scrollToTopBtn {
+    display: none; /* Mặc định ẩn */
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    z-index: 99;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%; /* Hình tròn */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+#scrollToTopBtn:hover {
+    background-color: var(--dark-green);
+    transform: translateY(-5px);
+}
+/* Thêm vào cuối file style.css */
+.countdown-image {
+    display: block;      /* Giúp ảnh nằm riêng một dòng để dễ căn giữa */
+    margin: 10px auto;   /* Căn giữa ảnh và tạo khoảng cách trên/dưới */
+    width: 100px;        /* Bạn có thể thay đổi số này để ảnh to/nhỏ tùy ý */
+    height: auto;        /* Giữ nguyên tỷ lệ ảnh không bị méo */
+}
+/* --- CHẾ ĐỘ GỌN GÀNG (COMPACT MODE) --- */
+/* Dán vào cuối file style.css */
+
+/* 1. Thu nhỏ phần nền xanh (Hero) */
+.hero {
+    padding: 1rem 1rem !important; /* Giảm độ cao trên dưới cực mạnh (từ 5rem xuống 1rem) */
+    margin-bottom: 1rem !important; /* Giảm khoảng cách với phần ô chức năng bên dưới */
+}
+
+/* 2. Thu nhỏ chữ "Chào buổi chiều" */
+.hero h1 {
+    font-size: 1.8rem !important; /* Chữ nhỏ lại một chút */
+    margin-bottom: 0px !important;
+}
+
+/* --- Cập nhật: Nền Mũ Cử Nhân Sáng Rõ & Phủ Kín --- */
+.countdown-container {
+    text-align: center;
+    
+    /* 1. LỚP PHỦ NHẸ HƠN: Giảm từ 0.85 xuống 0.3 để ảnh sáng lên */
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                url('../images/cunhan.png');
+    
+    background-position: center;    /* Căn giữa ảnh */
+    background-repeat: no-repeat;   
+    
+    /* 2. ẢNH PHỦ KÍN: Dùng 'cover' để ảnh tràn ra toàn bộ khung, không bị khoảng đen 2 bên */
+    background-size: cover;       
+    
+    color: #ffffff;
+    max-width: 800px !important; 
+    width: 90%; 
+    margin: 10px auto !important; 
+    padding: 25px 20px !important; /* Tăng độ dày khung lên xíu để nhìn rõ ảnh hơn */
+    
+    border-radius: 50px; 
+    border: 2px solid #FFEB3B; /* Đổi viền nét đứt thành nét liền cho sắc sảo */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+/* Các phần chữ số giữ nguyên, nhưng tăng bóng đổ (text-shadow) để chữ vẫn đọc tốt trên nền ảnh sáng */
+.timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 2; 
+}
+
+/* Tăng độ đậm của bóng chữ để chữ nổi bật hẳn lên trên ảnh nền */
+.timer div:first-child {
+    font-size: 1.8rem !important; 
+    color: #FFEB3B;
+    text-shadow: 2px 2px 4px #000000; /* Bóng đen đậm */
+    font-weight: bold;
+}
+
+.timer div:last-child {
+    font-size: 1.2rem !important;
+    color: #fff;
+    margin-top: 0 !important;
+    text-shadow: 2px 2px 4px #000000; /* Bóng đen đậm */
+    font-weight: bold;
+}
+
+/* Phần tiêu đề và chữ nhỏ cũng cần bóng đen */
+.countdown-container h3, .countdown-container p {
+    text-shadow: 2px 2px 4px #000000;
+}
+/* --- SỬA LỖI: CHỈ ÁP DỤNG GIAO DIỆN DARK MODE CHO TRANG CHỦ --- */
+
+/* 1. Chỉ áp dụng màu chữ trắng/vàng cho các ô ở Trang Chủ (nằm trong .features) */
+.features .card {
+    color: #ffffff !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    border: none !important;
+    border-radius: 15px !important;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.features .card h3 {
+    color: #FFEB3B !important; /* Vàng chanh */
+    text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+}
+
+.features .card p {
+    color: #e0e0e0 !important;
+}
+
+/* 2. Chỉ gán ảnh nền cho 4 ô ở Trang Chủ */
+.features .card:nth-child(1) {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/monhoc.png');
+}
+.features .card:nth-child(2) {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/tailieu.png');
+}
+.features .card:nth-child(3) {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/lichhoc.png');
+}
+.features .card:nth-child(4) {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/ghichu.png');
+}
+
+/* 3. Style nút bấm ở Trang Chủ */
+.features .card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 20px;
+    background-color: #ffffff;
+    color: #2E7D32 !important;
+    font-weight: bold;
+    border-radius: 25px;
+    text-shadow: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+.features .card a:hover {
+    background-color: #FFEB3B;
+    color: #000 !important;
+    transform: scale(1.05);
+}
+
+/* --- CẬP NHẬT MỚI: GIAO DIỆN DARK MODE CHO CÁC MÔN HỌC --- */
+
+/* 1. Thiết lập style nền tối chung cho các thẻ môn học */
+.subject-card {
+    /* Xóa các thiết lập nền trắng cũ */
+    background-color: transparent !important;
+    border-left: none !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+
+    /* Áp dụng style chữ trắng nổi bật */
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    
+    border-radius: 15px !important;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    
+    /* Cấu hình để ảnh nền phủ kín */
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    transition: transform 0.3s;
+}
+
+/* Hiệu ứng khi di chuột vào: Nổi lên */
+.subject-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Tiêu đề màu Vàng chanh */
+.subject-card h3 {
+    color: #FFEB3B !important;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+    margin-bottom: 0.5rem;
+}
+
+/* Nội dung màu trắng xám */
+.subject-card p {
+    color: #e0e0e0 !important;
+    font-weight: 500 !important;
+}
+
+/* Nút bấm chuyển sang màu trắng cho nổi */
+.subject-card a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 10px 20px;
+    background-color: #ffffff !important; /* Nền trắng */
+    color: #2E7D32 !important;          /* Chữ xanh đậm */
+    border-radius: 25px;                /* Bo tròn */
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+.subject-card a:hover {
+    background-color: #FFEB3B !important; /* Hover thành màu vàng */
+    color: #000 !important;
+}
+
+
+/* 2. Gán ảnh nền cụ thể cho từng môn (Sử dụng lớp phủ đen mờ 70%) */
+
+/* Môn 1: Toán */
+.subject-card:nth-child(1) {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/toan.png');
+}
+/* Môn 2: Lý */
+.subject-card:nth-child(2) {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/ly.png');
+}
+/* Môn 3: Hóa */
+.subject-card:nth-child(3) {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/ly.png');
+}
+/* Môn 4: Sinh */
+.subject-card:nth-child(4) {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/sinh.png');
+}
+/* Môn 5: Văn */
+.subject-card:nth-child(5) {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/van.png');
+}
+/* Môn 6: Sử */
+.subject-card:nth-child(6) {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/su.png');
+}
+/* Môn 7: Địa */
+.subject-card:nth-child(7) {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/dia.png');
+}
+/* Môn 8: Anh */
+.subject-card:nth-child(8) {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/anh.png');
+}
+
+/* Nút bấm ở trang Môn học */
+.subject-card a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 10px 20px;
+    background-color: #4CAF50; /* Xanh lá */
+    color: white !important;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.subject-card a:hover {
+    background-color: #2E7D32; /* Xanh đậm khi di chuột */
+}
+/* --- GIAO DIỆN TRANG GHI CHÚ CHUYÊN NGHIỆP --- */
+
+/* 1. Thiết lập nền gỗ cho toàn bộ vùng nội dung */
+.note-page {
+    background: url('../images/bg-wood.jpg'); /* Ảnh nền bàn gỗ */
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh; /* Chiều cao ít nhất bằng màn hình */
+    padding: 3rem 0;
+}
+
+/* 2. Bố cục 2 cột: Trái (Viết) - Phải (Bảng) */
+.note-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* --- CỘT TRÁI: QUYỂN SỔ NHẬP LIỆU --- */
+.input-section {
+    flex: 1; /* Chiếm 1 phần */
+    max-width: 350px;
+}
+
+.notebook-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    /* Hiệu ứng bóng đổ tạo cảm giác nổi như quyển sổ */
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+    border-top: 8px solid #4CAF50; /* Gáy sổ màu xanh */
+    position: sticky; /* Giúp khung này trôi theo khi cuộn chuột */
+    top: 100px;
+}
+
+.notebook-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.decor-icon {
+    width: 40px;
+    animation: bounce 2s infinite; /* Hiệu ứng icon nhảy nhẹ */
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.notebook-card h3 {
+    color: #333;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.guide-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* Ô nhập liệu đẹp hơn */
+#noteInput {
+    width: 100%;
+    height: 150px;
+    padding: 15px;
+    border: 2px dashed #ddd; /* Viền nét đứt */
+    border-radius: 8px;
+    background: #fafafa;
+    font-family: 'Roboto', sans-serif;
+    resize: none;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+#noteInput:focus {
+    border-color: #4CAF50;
+    background: #fff;
+    outline: none;
+}
+
+.btn-save {
+    width: 100%;
+    padding: 12px;
+    background: #FFEB3B; /* Nút vàng nổi bật */
+    color: #333;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #FBC02D; /* Tạo hiệu ứng nút bấm 3D */
+    transition: 0.2s;
+}
+
+.btn-save:active {
+    transform: translateY(4px); /* Hiệu ứng lún xuống khi bấm */
+    box-shadow: none;
+}
+
+/* --- CỘT PHẢI: BẢNG DÁN GIẤY NHỚ --- */
+.board-section {
+    flex: 2; /* Chiếm 2 phần (rộng hơn cột trái) */
+}
+
+.board-title {
+    color: #fff;
+    text-shadow: 2px 2px 4px #000;
+    margin-bottom: 20px;
+    font-family: 'Kalam', cursive; /* Font chữ viết tay nếu có, ko thì mặc định */
+    font-size: 2rem;
+}
+
+.sticky-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Tự chia cột */
+    gap: 20px;
+}
+
+/* Style từng tờ giấy nhớ */
+.note-item {
+    background: #fff9c4; /* Màu vàng nhạt đặc trưng */
+    padding: 20px;
+    min-height: 150px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    font-family: 'Kalam', cursive, sans-serif; /* Font chữ kiểu viết tay */
+    font-size: 1.1rem;
+    color: #333;
+    position: relative;
+    transition: transform 0.3s;
+    /* Tạo hiệu ứng dán băng dính ở trên đầu */
+    border-top: 15px solid rgba(255,255,255,0.3); 
+}
+
+/* Hiệu ứng nghiêng nhẹ ngẫu nhiên cho tự nhiên */
+.note-item:nth-child(even) { transform: rotate(2deg); background: #e1bee7; /* Giấy tím */ }
+.note-item:nth-child(3n) { transform: rotate(-2deg); background: #c8e6c9; /* Giấy xanh */ }
+.note-item:nth-child(5n) { transform: rotate(1deg); background: #ffccbc; /* Giấy cam */ }
+
+.note-item:hover {
+    transform: scale(1.05) rotate(0deg) !important; /* Phóng to và thẳng lại khi di chuột */
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Nút xóa nhỏ ở góc */
+.delete-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.1);
+    color: #333;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.delete-btn:hover {
+    background: #ff5252;
+    color: white;
+}
+
+/* --- RESPONSIVE: Khi xem trên điện thoại --- */
+@media (max-width: 768px) {
+    .note-layout {
+        flex-direction: column; /* Chuyển thành 1 cột dọc */
+    }
+    .input-section {
+        max-width: 100%;
+        width: 100%;
+    }
+    .notebook-card {
+        position: static; /* Bỏ chế độ trôi theo */
+    }
+}
+/* --- GIAO DIỆN LỊCH HỌC NÂNG CAO --- */
+
+/* 1. Ảnh nền bao trùm toàn trang */
+.schedule-page {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/bg-calendar.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+/* 2. Phần hiển thị thông tin tuần */
+.week-info {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #FFEB3B;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000;
+}
+.date-range {
+    color: #fff;
+    font-weight: normal;
+    font-size: 1rem;
+    margin-left: 10px;
+}
+
+/* 3. Hiệu ứng kính cho bảng (Glassmorphism) */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.9); /* Màu trắng trong suốt */
+    backdrop-filter: blur(10px); /* Làm mờ nền đằng sau */
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    overflow: hidden; /* Bo góc cả bảng con bên trong */
+}
+
+.schedule-table {
+    margin-bottom: 0; /* Xóa khoảng trắng dưới */
+}
+
+/* 4. Style bảng chi tiết hơn */
+.schedule-table thead th {
+    background-color: #2E7D32; /* Xanh đậm */
+    color: white;
+    font-size: 1.1rem;
+    border-bottom: 3px solid #1B5E20;
+}
+
+.schedule-table td {
+    vertical-align: top; /* Chữ luôn nằm trên cùng ô */
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.schedule-table b {
+    color: #2E7D32;
+}
+
+/* 5. Cột "Hôm nay" (Sẽ được JS kích hoạt) */
+.today-highlight {
+    background-color: #fff9c4 !important; /* Màu vàng nhạt nổi bật */
+    border-left: 2px solid #FBC02D;
+    border-right: 2px solid #FBC02D;
+    transform: scale(1.02); /* Phóng to nhẹ */
+    transition: 0.3s;
+    font-weight: 500;
+}
+.today-header {
+    background-color: #FBC02D !important; /* Tiêu đề chuyển màu vàng */
+    color: #333 !important;
+}
+
+/* 6. Chú thích chân trang */
+.schedule-note {
+    text-align: center;
+    color: rgba(255,255,255,0.8);
+    margin-top: 15px;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+/* --- TRANG TÀI LIỆU (LIBRARY STYLE) --- */
+
+/* 1. Thiết lập nền trang */
+.doc-page {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/bg-library.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Ảnh nền đứng yên khi cuộn */
+    min-height: 100vh;
+    padding: 3rem 0;
+    color: #fff;
+}
+
+.doc-title {
+    color: #FFEB3B; /* Vàng sáng */
+    text-shadow: 2px 2px 4px #000;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.doc-subtitle {
+    text-align: center;
+    color: #e0e0e0;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* 2. Lưới hiển thị các môn (Grid) */
+.doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Tự chia cột linh hoạt */
+    gap: 25px;
+}
+
+/* 3. Style thẻ Tài liệu (Hiệu ứng kính mờ) */
+.doc-card {
+    background: rgba(255, 255, 255, 0.1); /* Màu trắng trong suốt 10% */
+    backdrop-filter: blur(10px);          /* Làm mờ hậu cảnh */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Viền kính */
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.doc-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2); /* Sáng hơn khi di chuột */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* 4. Phần tiêu đề môn học */
+.doc-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.doc-header i {
+    font-size: 1.8rem;
+    color: #4CAF50; /* Icon màu xanh lá */
+    background: #fff;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Icon hình tròn */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.doc-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+}
+
+/* 5. Danh sách file tải xuống */
+.doc-list {
+    list-style: none;
+    padding: 0;
+}
+
+.doc-list li {
+    margin-bottom: 10px;
+}
+
+.doc-list li a {
+    display: flex;
+    align-items: center;
+    color: #e0e0e0;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 5px;
+    transition: 0.2s;
+    font-size: 0.95rem;
+}
+
+.doc-list li a i {
+    margin-right: 10px;
+    width: 20px; /* Cố định chiều rộng icon cho thẳng hàng */
+    text-align: center;
+}
+
+.doc-list li a:hover {
+    background: rgba(76, 175, 80, 0.8); /* Màu xanh khi hover */
+    color: #fff;
+    transform: translateX(5px);
+}
+
+/* Màu icon file cho sinh động */
+.fa-file-pdf { color: #ff5252; } /* Icon PDF màu đỏ */
+.fa-file-word { color: #448aff; } /* Icon Word màu xanh */
+.fa-download { color: #FFEB3B; }  /* Icon tải xuống màu vàng */
+
+/* Responsive: Trên điện thoại chữ nhỏ lại xíu */
+@media (max-width: 768px) {
+    .doc-grid {
+        grid-template-columns: 1fr; /* 1 cột duy nhất */
+    }
+}

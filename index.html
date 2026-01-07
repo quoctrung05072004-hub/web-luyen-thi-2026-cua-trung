@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - STUDY12</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. CẤU HÌNH CHUNG --- */
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            min-height: 100vh; color: #333;
+        }
+
+        /* --- 2. VIDEO NỀN TRANG WEB --- */
+        #video-background {
+            position: fixed; right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto;
+            z-index: -10; object-fit: cover;
+        }
+        .video-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -5;
+        }
+
+        /* --- 3. HEADER --- */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky; top: 0; z-index: 100; padding: 10px 0;
+        }
+        .header-container { 
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { 
+            font-family: 'Montserrat', sans-serif; 
+            color: white; font-weight: 800; font-size: 1.4rem; letter-spacing: 1px;
+        }
+        .logo .highlight { color: #00E676; }
+
+        nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+        nav ul li a { 
+            color: #f0f0f0; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        nav ul li a:hover, nav ul li a.active { color: #00E676; }
+
+        /* --- 4. PHẦN ĐẾM NGƯỢC --- */
+        .hero-section { text-align: center; padding: 50px 20px; color: white; }
+        .greeting {
+            font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 800;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5); margin-bottom: 20px;
+        }
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 15px;
+            padding: 30px; max-width: 700px; margin: 0 auto;
+        }
+        .timer { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 800; color: white; }
+        .timer span { color: #FFEB3B; }
+        .btn-start {
+            display: inline-block; margin-top: 20px;
+            background: #FFEB3B; color: #333; padding: 10px 30px; border-radius: 50px;
+            font-weight: 800; text-decoration: none;
+        }
+
+        /* --- 5. CÁC THẺ TRUY CẬP NHANH (STYLE CŨ CỦA BẠN) --- */
+        .quick-access {
+            max-width: 1200px; margin: 40px auto; padding: 0 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* Cấu hình chung cho thẻ */
+        .access-card {
+            height: 220px; /* Chiều cao cố định */
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .access-card:hover { transform: translateY(-5px); border-color: #fff; }
+
+        /* Lớp phủ màu tối để chữ dễ đọc */
+        .access-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.65); /* Màu đen mờ 65% */
+            z-index: 1;
+        }
+
+        /* Nội dung nổi lên trên lớp phủ */
+        .card-content { position: relative; z-index: 2; width: 100%; }
+
+        /* Ảnh nền riêng cho từng thẻ */
+        .bg-monhoc { 
+            background: url('images/monhoc.png') center/cover no-repeat; 
+        }
+        .bg-tailieu { 
+            background: url('images/tailieu.png') center/cover no-repeat; 
+        }
+        .bg-lichhoc { 
+            background: url('images/lichhoc.png') center/cover no-repeat; 
+        }
+        .bg-ghichu { 
+            background: url('images/idea-icon.png') center/cover no-repeat; 
+        }
+
+        /* Chữ và Nút */
+        .card-icon { font-size: 1.5rem; margin-bottom: 10px; color: #FFEB3B; } /* Icon nhỏ màu vàng */
+        
+        .access-card h3 { 
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem; margin: 0 0 5px 0; color: #FFEB3B; /* Tiêu đề màu vàng */
+            text-transform: uppercase;
+        }
+        
+        .access-card p { font-size: 0.9rem; color: #eee; margin-bottom: 20px; font-weight: 500; }
+
+        /* Nút màu trắng hình viên thuốc */
+        .btn-white {
+            display: inline-block;
+            background: white; color: #333;
+            padding: 8px 25px; border-radius: 30px;
+            text-decoration: none; font-weight: bold; font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-white:hover { background: #FFEB3B; color: black; }
+
+        footer { text-align: center; color: rgba(255,255,255,0.7); padding: 30px; }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="video-background">
+        <source src="images/video-nen.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">STUDY<span class="highlight">12</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Trang chủ</a></li>
+                    <li><a href="pages/mon-hoc.html">Môn học</a></li>
+                    <li><a href="pages/tai-lieu.html">Tài liệu</a></li>
+                    <li><a href="pages/lich-hoc.html">Lịch học</a></li>
+                    <li><a href="pages/ghi-chu.html">Ghi chú</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="greeting" id="greetingText">CHÀO BẠN! 👋</div>
+        <div class="countdown-box">
+            <div style="color: #FFEB3B; margin-bottom: 10px; font-weight: bold;">⏳ ĐẾM NGƯỢC THI THPTQG 2026</div>
+            <div class="timer" id="countdown">Đang tải...</div>
+            <p style="margin-top: 15px; font-style: italic;">"Vững bước tương lai." 💎</p>
+            <a href="pages/mon-hoc.html" class="btn-start">VÀO HỌC NGAY</a>
+        </div>
+    </section>
+
+    <section class="quick-access">
+        
+        <div class="access-card bg-monhoc">
+            <div class="card-content">
+                <i class="fas fa-book card-icon"></i>
+                <h3>Môn Học</h3>
+                <p>Toán, Lý, Hóa, Anh, Văn...</p>
+                <a href="pages/mon-hoc.html" class="btn-white">Xem chi tiết &rarr;</a>
+            </div>
+        </div>
+
+        <div class="access-card bg-tailieu">
+            <div class="card-content">
+                <i class="fas fa-folder-open card-icon"></i>
+                <h3>Tài Liệu</h3>
+                <p>Đề thi thử và lý thuyết.</p>
+                <a href="pages/tai-lieu.html" class="btn-white">Tải về &rarr;</a>
+            </div>
+        </div>
+
+        <div class="access-card bg-lichhoc">
+            <div class="card-content">
+                <i class="fas fa-calendar-alt card-icon"></i>
+                <h3>Lịch Học</h3>
+                <p>Thời khóa biểu ôn thi.</p>
+                <a href="pages/lich-hoc.html" class="btn-white">Xem lịch &rarr;</a>
+            </div>
+        </div>
+
+        <div class="access-card bg-ghichu">
+            <div class="card-content">
+                <i class="fas fa-sticky-note card-icon"></i>
+                <h3>Ghi Chú</h3>
+                <p>Lưu lại kiến thức quan trọng.</p>
+                <a href="pages/ghi-chu.html" class="btn-white">Viết ngay &rarr;</a>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 STUDY12.</p>
+    </footer>
+
+    <script>
+        // SCRIPT ĐẾM NGƯỢC
+        const hour = new Date().getHours();
+        const greetingElement = document.getElementById('greetingText');
+        if (hour < 12) greetingElement.innerHTML = "CHÀO BUỔI SÁNG! ☀️";
+        else if (hour < 18) greetingElement.innerHTML = "CHÀO BUỔI CHIỀU! 🌤️";
+        else greetingElement.innerHTML = "CHÀO BUỔI TỐI! 🌙";
+
+        const examDate = new Date("June 27, 2026 00:00:00").getTime();
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = examDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("countdown").innerHTML = 
+                `<span>${days}</span> NGÀY <span>${hours}</span> GIỜ <span>${minutes}</span> PHÚT`;
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "CHÚC THI TỐT!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

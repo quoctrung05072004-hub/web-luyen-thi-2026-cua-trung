@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Khóa Học - STUDY12</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. CẤU HÌNH GIAO DIỆN DARK GLASS (ĐỒNG BỘ) --- */
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            min-height: 100vh; color: #eee;
+            background: none !important; background-color: #111 !important;
+        }
+
+        #video-background {
+            position: fixed; right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto;
+            z-index: -10; object-fit: cover;
+        }
+        .video-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); 
+            z-index: -5;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky; top: 0; z-index: 100; padding: 10px 0;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Montserrat', sans-serif; color: white; font-weight: 800; font-size: 1.4rem; letter-spacing: 1px; }
+        .logo .highlight { color: #00E676; }
+        
+        nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+        nav ul li a { color: #ddd; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        nav ul li a:hover { color: #00E676; }
+
+        /* NỘI DUNG CHÍNH */
+        .course-container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .course-title {
+            text-align: center; color: #fff; font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem; font-weight: 800; text-transform: uppercase;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5); margin-bottom: 40px;
+        }
+        .course-title i { margin-right: 15px; color: #00E676; }
+
+        /* DANH SÁCH BÀI HỌC */
+        .lesson-list { list-style: none; padding: 0; }
+
+        .lesson-item {
+            background: rgba(0, 0, 0, 0.6); /* Kính tối */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: 0.3s;
+        }
+        .lesson-item:hover {
+            transform: translateX(10px);
+            border-color: #00E676;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lesson-info h3 { margin: 0 0 5px 0; font-family: 'Montserrat', sans-serif; font-size: 1.1rem; color: #fff; }
+        .lesson-info p { margin: 0; font-size: 0.9rem; color: #aaa; }
+
+        .btn-view {
+            background: linear-gradient(to right, #00E676, #00C853);
+            color: #000; text-decoration: none;
+            padding: 10px 25px; border-radius: 30px;
+            font-weight: 700; font-size: 0.9rem;
+            transition: 0.3s; white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-view:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0, 230, 118, 0.4); }
+
+        footer { text-align: center; color: rgba(255,255,255,0.5); padding: 30px; margin-top: 50px; }
+        
+        @media (max-width: 768px) {
+            .lesson-item { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .btn-view { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="video-background">
+        <source src="../images/video-nen.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <header>
+        <div class="container">
+            <div class="logo">STUDY<span class="highlight">12</span></div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Trang chủ</a></li>
+                    <li><a href="mon-hoc.html" class="active">Môn học</a></li>
+                    <li><a href="tai-lieu.html">Tài liệu</a></li>
+                    <li><a href="lich-hoc.html">Lịch học</a></li>
+                    <li><a href="ghi-chu.html">Ghi chú</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="course-container">
+        <h1 class="course-title" id="courseHeader"><i class="fas fa-spinner fa-spin"></i> Đang tải...</h1>
+        
+        <ul class="lesson-list" id="lessonContainer"></ul>
+    </main>
+
+    <footer><p>&copy; 2026 STUDY12 - Hệ thống học tập thông minh.</p></footer>
+
+    <script>
+        // 1. KHO DỮ LIỆU ĐẦY ĐỦ 8 MÔN
+        const database = {
+            "toan": {
+                name: "TOÁN HỌC 12",
+                icon: "fa-calculator",
+                lessons: [
+                    { title: "Chương 1: Ứng dụng đạo hàm", desc: "Tính đơn điệu, Cực trị, GTLN-GTNN, Tiệm cận.", link: "https://docs.google.com/spreadsheets/d/1tbxvYOMnRHCDgGIxycuucz9LWKmSK9t4UsoUZSeYWck/edit?gid=0#gid=0" },
+                    { title: "Chương 2: Hàm số Lũy thừa - Mũ - Logarit", desc: "Lũy thừa, Logarit, Phương trình mũ.", link: "https://docs.google.com/spreadsheets/d/1Y_QkhAGe5prVDgVHscARaRGVSie0PP3jqk7jndGu5Ew/edit?gid=0#gid=0" },
+                    { title: "Chương 3: Nguyên hàm - Tích phân", desc: "Nguyên hàm, Tích phân và Ứng dụng.", link: "https://docs.google.com/spreadsheets/d/1KjiJyrgQqS77cIjWbEg9LrZAjUu4-A9z52qrFJ2mnck/edit?gid=0#gid=0" },
+                    { title: "Chương 4: Số phức", desc: "Số phức, Cộng trừ nhân chia, Phương trình bậc hai.", link: "https://docs.google.com/spreadsheets/d/1iU1q8GHi7Jwc2PzaICT_mMZ2wN7z0EB18K_9Hl2lnPI/edit?usp=sharing" },
+                    { title: "Chương 5: Khối đa diện", desc: "Thể tích khối chóp, khối lăng trụ.", link: "https://docs.google.com/spreadsheets/d/14UUsP0bz5uFH3yNBrz9bJ_zEkbYTYn00x3aKB6tXZww/edit?usp=sharing" },
+                    { title: "Chương 6: Mặt nón - Mặt trụ - Mặt cầu", desc: "Diện tích xung quanh, thể tích khối tròn xoay.", link: "https://docs.google.com/spreadsheets/d/1Z7H2TeUHkNRytI4ueI3y8ZsHSvubyxHSBr11SGOajKE/edit?usp=sharing" },
+                    { title: "Chương 7: Tọa độ trong không gian (Oxyz)", desc: "Hệ tọa độ, Phương trình mặt phẳng, mặt cầu.", link: "https://docs.google.com/spreadsheets/d/1Wi8_04ZEWECPvRjG_OnHpA3v6UQBaqLg9DRJeWn_g8s/edit?usp=sharing" }
+                ]
+            },
+            "ly": {
+                name: "VẬT LÝ 12",
+                icon: "fa-atom",
+                lessons: [
+                    { title: "Chương 1: Dao động cơ", desc: "Con lắc lò xo, Con lắc đơn, Tổng hợp dao động.", link: "https://docs.google.com/spreadsheets/d/1FlroblPHtkLtcxqT-F2Zos37-UYJweFbVKPDmDreYC0/edit?usp=sharing" },
+                    { title: "Chương 2: Sóng cơ và Sóng âm", desc: "Giao thoa sóng, Sóng dừng.", link: "https://docs.google.com/spreadsheets/d/1dpP3ubm6VxqBWJGv4by_PEHt4PxY0kNTOrLl-kV_9ZU/edit?usp=sharing" },
+                    { title: "Chương 3: Dòng điện xoay chiều", desc: "Mạch RLC, Công suất, Máy biến áp.", link: "https://docs.google.com/spreadsheets/d/1ObjhcBjtittALzhEz4qbLMiMRepaHPf4qLMuy9OQDlU/edit?usp=sharing" },
+                    { title: "Chương 4: Dao động và Sóng điện từ", desc: "Mạch dao động LC, Điện từ trường.", link: "https://docs.google.com/spreadsheets/d/17cnHRhUACpa8NKqGcouj4912J02_cP1AXJaZfcVBZIw/edit?usp=sharing" },
+                    { title: "Chương 5: Sóng ánh sáng", desc: "Tán sắc, Giao thoa, Quang phổ.", link: "https://docs.google.com/spreadsheets/d/1X3LWIaWlHXEsIQ0VGKGHeKPqQozlGYWBgAKbjPTy2qs/edit?usp=sharing" },
+                    { title: "Chương 6: Lượng tử ánh sáng", desc: "Hiện tượng quang điện, Thuyết lượng tử.", link: "https://docs.google.com/spreadsheets/d/1_YmBfoftw9BZhBqIDTaXw08nIIj9Eg4svaiQZMna3Tg/edit?usp=sharing" },
+                    { title: "Chương 7: Hạt nhân nguyên tử", desc: "Cấu tạo hạt nhân, Phóng xạ.", link: "https://docs.google.com/spreadsheets/d/1TlmZvBBytlj9vMq12R-9s_KSQidnaCznhVzSNgw4eFk/edit?usp=sharing" }
+                ]
+            },
+            "hoa": {
+                name: "HÓA HỌC 12",
+                icon: "fa-flask",
+                lessons: [
+                    { title: "Chương 1: Este - Lipit", desc: "Cấu tạo, tính chất, chất béo.", link: "https://docs.google.com/spreadsheets/d/1Z4_N3IUBTBJQJRuQGhzkMbJwoANKcrhWZySRSdfuWVQ/edit?usp=sharing" },
+                    { title: "Chương 2: Cacbohidrat", desc: "Glucozo, Saccarozo, Tinh bột.", link: "https://docs.google.com/spreadsheets/d/1Z4_N3IUBTBJQJRuQGhzkMbJwoANKcrhWZySRSdfuWVQ/edit?usp=sharing" },
+                    { title: "Chương 3: Amin - Amino Axit - Protein", desc: "Cấu tạo, tính chất, Peptit.", link: "https://docs.google.com/spreadsheets/d/1Z4_N3IUBTBJQJRuQGhzkMbJwoANKcrhWZySRSdfuWVQ/edit?usp=sharing" },
+                    { title: "Chương 4: Polime", desc: "Phân loại, điều chế, chất dẻo, tơ, cao su.", link: "https://docs.google.com/spreadsheets/d/1Z4_N3IUBTBJQJRuQGhzkMbJwoANKcrhWZySRSdfuWVQ/edit?usp=sharing" },
+                    { title: "Chương 5: Đại cương về Kim loại", desc: "Dãy điện hóa, sự ăn mòn, điều chế.", link: "https://docs.google.com/spreadsheets/d/1Z4_N3IUBTBJQJRuQGhzkMbJwoANKcrhWZySRSdfuWVQ/edit?usp=sharing" },
+                    { title: "Chương 6: Kim loại kiềm, Kiềm thổ, Nhôm", desc: "Na, K, Ca, Ba, Al.", link: "https://docs.google.com/spreadsheets/d/1Z4_N3IUBTBJQJRuQGhzkMbJwoANKcrhWZySRSdfuWVQ/edit?usp=sharing" },
+                    { title: "Chương 7: Sắt và Crom", desc: "Sắt (Fe), Crom (Cr) và hợp chất.", link: "https://docs.google.com/spreadsheets/d/1Z4_N3IUBTBJQJRuQGhzkMbJwoANKcrhWZySRSdfuWVQ/edit?usp=sharing" },
+                    { title: "Chương 8: Phân biệt chất vô cơ", desc: "Nhận biết ion, nhận biết khí.", link: "https://docs.google.com/spreadsheets/d/1Z4_N3IUBTBJQJRuQGhzkMbJwoANKcrhWZySRSdfuWVQ/edit?usp=sharing" }
+                ]
+            },
+            "sinh": {
+                name: "SINH HỌC 12",
+                icon: "fa-dna",
+                lessons: [
+                    { title: "Phần 1: Di truyền và Biến dị", desc: "ADN, Gen, Mã di truyền.", link: "https://docs.google.com/spreadsheets/d/11faz73T1LNcc2KRJZIxBaAj4srutbwMwt8f5fHeUt0Y/edit?usp=sharing" },
+                    { title: "Phần 2: Tính quy luật di truyền", desc: "Quy luật Menđen, Tương tác gen.", link: "https://docs.google.com/spreadsheets/d/11faz73T1LNcc2KRJZIxBaAj4srutbwMwt8f5fHeUt0Y/edit?usp=sharing" },
+                    { title: "Phần 3: Di truyền học quần thể", desc: "Định luật Hacđi-Vanbec.", link: "https://docs.google.com/spreadsheets/d/11faz73T1LNcc2KRJZIxBaAj4srutbwMwt8f5fHeUt0Y/edit?usp=sharing" },
+                    { title: "Phần 4: Ứng dụng di truyền học", desc: "Chọn giống, Công nghệ gen.", link: "https://docs.google.com/spreadsheets/d/11faz73T1LNcc2KRJZIxBaAj4srutbwMwt8f5fHeUt0Y/edit?usp=sharing" },
+                    { title: "Phần 5: Di truyền học người", desc: "Bệnh di truyền, ung thư.", link: "https://docs.google.com/spreadsheets/d/11faz73T1LNcc2KRJZIxBaAj4srutbwMwt8f5fHeUt0Y/edit?usp=sharing" },
+                    { title: "Phần 6: Tiến hóa", desc: "Bằng chứng tiến hóa, Chọn lọc tự nhiên.", link: "https://docs.google.com/spreadsheets/d/11faz73T1LNcc2KRJZIxBaAj4srutbwMwt8f5fHeUt0Y/edit?usp=sharing" },
+                    { title: "Phần 7: Sinh thái học", desc: "Cá thể, Quần thể, Hệ sinh thái.", link: "https://docs.google.com/spreadsheets/d/11faz73T1LNcc2KRJZIxBaAj4srutbwMwt8f5fHeUt0Y/edit?usp=sharing" }
+                ]
+            },
+            "van": {
+                name: "NGỮ VĂN 12",
+                icon: "fa-feather-pointed",
+                lessons: [
+                    { title: "Tuyên ngôn Độc lập", desc: "Hồ Chí Minh - Áng văn chính luận.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Tây Tiến", desc: "Quang Dũng - Vẻ đẹp người lính.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Việt Bắc", desc: "Tố Hữu - Khúc tình ca cách mạng.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Đất Nước", desc: "Nguyễn Khoa Điềm.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Sóng", desc: "Xuân Quỳnh.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Người lái đò Sông Đà", desc: "Nguyễn Tuân.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Ai đã đặt tên cho dòng sông?", desc: "Hoàng Phủ Ngọc Tường.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Vợ chồng A Phủ", desc: "Tô Hoài.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Vợ nhặt", desc: "Kim Lân.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Chiếc thuyền ngoài xa", desc: "Nguyễn Minh Châu.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" },
+                    { title: "Hồn Trương Ba, da hàng thịt", desc: "Lưu Quang Vũ.", link: "https://docs.google.com/spreadsheets/d/1hQdzLrmYflXScsY7niu7dSjDUoL5S-KoSORbkBhEGQU/edit?usp=sharing" }
+                ]
+            },
+            "su": {
+                name: "LỊCH SỬ 12",
+                icon: "fa-landmark",
+                lessons: [
+                    { title: "Lịch sử Thế giới (1945 - 2000)", desc: "Trật tự Ianta, Liên Xô, Mỹ, Tây Âu.", link: "https://docs.google.com/spreadsheets/d/1bqv-dwVhwtZ_o6zy3ceRj3EOtBzyjIbXfOPRylx_rdw/edit?usp=sharing" },
+                    { title: "Quan hệ quốc tế", desc: "Chiến tranh lạnh, Toàn cầu hóa.", link: "https://docs.google.com/spreadsheets/d/1bqv-dwVhwtZ_o6zy3ceRj3EOtBzyjIbXfOPRylx_rdw/edit?usp=sharing" },
+                    { title: "Việt Nam (1919 - 1930)", desc: "Đảng Cộng sản VN ra đời.", link: "https://docs.google.com/spreadsheets/d/1bqv-dwVhwtZ_o6zy3ceRj3EOtBzyjIbXfOPRylx_rdw/edit?usp=sharing" },
+                    { title: "Việt Nam (1930 - 1945)", desc: "Phong trào Xô Viết, CMT8.", link: "https://docs.google.com/spreadsheets/d/1bqv-dwVhwtZ_o6zy3ceRj3EOtBzyjIbXfOPRylx_rdw/edit?usp=sharing" },
+                    { title: "Kháng chiến chống Pháp (1945 - 1954)", desc: "Chiến thắng Điện Biên Phủ.", link: "https://docs.google.com/spreadsheets/d/1bqv-dwVhwtZ_o6zy3ceRj3EOtBzyjIbXfOPRylx_rdw/edit?usp=sharing" },
+                    { title: "Kháng chiến chống Mỹ (1954 - 1975)", desc: "Thống nhất đất nước.", link: "https://docs.google.com/spreadsheets/d/1bqv-dwVhwtZ_o6zy3ceRj3EOtBzyjIbXfOPRylx_rdw/edit?usp=sharing" },
+                    { title: "Việt Nam (1975 - 2000)", desc: "Đổi mới đất nước.", link: "https://docs.google.com/spreadsheets/d/1bqv-dwVhwtZ_o6zy3ceRj3EOtBzyjIbXfOPRylx_rdw/edit?usp=sharing" }
+                ]
+            },
+            "dia": {
+                name: "ĐỊA LÝ 12",
+                icon: "fa-earth-americas",
+                lessons: [
+                    { title: "Địa lý Tự nhiên", desc: "Vị trí địa lý, Đất nước nhiều đồi núi.", link: "https://docs.google.com/spreadsheets/d/1JM888vq13E52M8xE7bD-t9Y7x2OaWz5C20FHtmOd0Mw/edit?usp=sharing" },
+                    { title: "Địa lý Dân cư", desc: "Dân số, Lao động và việc làm.", link: "https://docs.google.com/spreadsheets/d/1JM888vq13E52M8xE7bD-t9Y7x2OaWz5C20FHtmOd0Mw/edit?usp=sharing" },
+                    { title: "Chuyển dịch cơ cấu kinh tế", desc: "Nông - Lâm - Ngư nghiệp.", link: "https://docs.google.com/spreadsheets/d/1JM888vq13E52M8xE7bD-t9Y7x2OaWz5C20FHtmOd0Mw/edit?usp=sharing" },
+                    { title: "Địa lý Công nghiệp", desc: "Các khu công nghiệp lớn.", link: "https://docs.google.com/spreadsheets/d/1JM888vq13E52M8xE7bD-t9Y7x2OaWz5C20FHtmOd0Mw/edit?usp=sharing" },
+                    { title: "Địa lý Dịch vụ", desc: "Giao thông, Thương mại, Du lịch.", link: "https://docs.google.com/spreadsheets/d/1JM888vq13E52M8xE7bD-t9Y7x2OaWz5C20FHtmOd0Mw/edit?usp=sharing" },
+                    { title: "Các vùng kinh tế (Bắc)", desc: "TDMN Bắc Bộ, ĐBS Hồng.", link: "https://docs.google.com/spreadsheets/d/1JM888vq13E52M8xE7bD-t9Y7x2OaWz5C20FHtmOd0Mw/edit?usp=sharing" },
+                    { title: "Các vùng kinh tế (Nam)", desc: "Tây Nguyên, Đông Nam Bộ, ĐBS Cửu Long.", link: "https://docs.google.com/spreadsheets/d/1JM888vq13E52M8xE7bD-t9Y7x2OaWz5C20FHtmOd0Mw/edit?usp=sharing" }
+                ]
+            },
+            "anh": {
+                name: "TIẾNG ANH 12",
+                icon: "fa-language",
+                lessons: [
+                    { title: "Unit 1: Life Stories", desc: "Tiểu sử, Quá khứ đơn & tiếp diễn.", link: "https://docs.google.com/spreadsheets/d/18KqbTLZFVJ40Ibi4Czv2tuTYmjeQvnofGLga-x1bse4/edit?usp=sharing" },
+                    { title: "Unit 2: Urbanisation", desc: "Đô thị hóa, Tính từ ghép.", link: "https://docs.google.com/spreadsheets/d/18KqbTLZFVJ40Ibi4Czv2tuTYmjeQvnofGLga-x1bse4/edit?usp=sharing" },
+                    { title: "Unit 3: Green Living", desc: "Sống xanh, Cụm động từ.", link: "https://docs.google.com/spreadsheets/d/18KqbTLZFVJ40Ibi4Czv2tuTYmjeQvnofGLga-x1bse4/edit?usp=sharing" },
+                    { title: "Unit 4: The World of Work", desc: "Công việc, Câu tường thuật.", link: "https://docs.google.com/spreadsheets/d/18KqbTLZFVJ40Ibi4Czv2tuTYmjeQvnofGLga-x1bse4/edit?usp=sharing" },
+                    { title: "Unit 5: Artificial Intelligence", desc: "AI, Câu bị động.", link: "https://docs.google.com/spreadsheets/d/18KqbTLZFVJ40Ibi4Czv2tuTYmjeQvnofGLga-x1bse4/edit?usp=sharing" },
+                    { title: "Unit 6: Wildlife Conservation", desc: "Bảo tồn, Mệnh đề trạng ngữ.", link: "https://docs.google.com/spreadsheets/d/18KqbTLZFVJ40Ibi4Czv2tuTYmjeQvnofGLga-x1bse4/edit?usp=sharing" },
+                    { title: "Unit 7: Lifelong Learning", desc: "Học tập suốt đời, Câu điều kiện.", link: "https://docs.google.com/spreadsheets/d/18KqbTLZFVJ40Ibi4Czv2tuTYmjeQvnofGLga-x1bse4/edit?usp=sharing" }
+                ]
+            }
+        };
+
+        // 2. HÀM HIỂN THỊ DỮ LIỆU (KHÔNG DÙNG FETCH NỮA)
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const subject = urlParams.get('mon'); // Lấy mã môn (ví dụ: 'toan')
+
+            const header = document.getElementById("courseHeader");
+            const container = document.getElementById("lessonContainer");
+
+            // Kiểm tra xem mã môn có tồn tại trong database không
+            if (subject && database[subject]) {
+                const content = database[subject];
+                
+                // Cập nhật tiêu đề
+                header.innerHTML = `<i class="fas ${content.icon}"></i> ${content.name}`;
+                
+                // Vẽ danh sách bài học
+                let html = "";
+                content.lessons.forEach(lesson => {
+                    html += `
+                        <li class="lesson-item">
+                            <div class="lesson-info">
+                                <h3>${lesson.title}</h3>
+                                <p>${lesson.desc}</p>
+                            </div>
+                            <a href="${lesson.link}" target="_blank" class="btn-view">
+                                Xem Bài <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </li>
+                    `;
+                });
+                container.innerHTML = html;
+            } else {
+                // Nếu không tìm thấy môn
+                header.innerHTML = "⚠️ Chưa chọn môn học";
+                container.innerHTML = "<p style='text-align:center; color:#ccc'>Vui lòng quay lại trang Môn Học và chọn một môn.</p>";
+            }
+        });
+    </script>
+
+</body>
+</html>

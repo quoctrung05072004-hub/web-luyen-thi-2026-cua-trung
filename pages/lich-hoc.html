@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Học - STUDY12</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CẤU HÌNH CHUNG --- */
+        /* QUAN TRỌNG: Dòng background: none !important giúp xóa ảnh lịch/đồng hồ cũ */
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            min-height: 100vh; color: #eee;
+            background: none !important; /* XÓA BỎ ẢNH NỀN CŨ */
+            background-color: #111 !important; /* Màu nền dự phòng tối */
+        }
+
+        /* --- 2. VIDEO NỀN --- */
+        #video-background {
+            position: fixed; right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto;
+            z-index: -10; object-fit: cover;
+        }
+        .video-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Tối 50% để chữ rõ hơn */
+            z-index: -5;
+        }
+
+        /* --- 3. HEADER --- */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky; top: 0; z-index: 100; padding: 10px 0;
+        }
+        .container { 
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { 
+            font-family: 'Montserrat', sans-serif; 
+            color: white; font-weight: 800; font-size: 1.4rem; letter-spacing: 1px;
+        }
+        .logo .highlight { color: #00E676; }
+
+        nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+        nav ul li a { 
+            color: #ddd; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        nav ul li a:hover, nav ul li a.active { color: #00E676; }
+
+        /* --- 4. NỘI DUNG CHÍNH --- */
+        .schedule-page { padding: 30px 20px; }
+
+        .schedule-header { text-align: center; margin-bottom: 30px; }
+        .page-title { 
+            font-family: 'Montserrat', sans-serif;
+            color: #fff; text-shadow: 0 3px 6px rgba(0,0,0,0.8);
+            font-weight: 800; font-size: 2rem; margin-bottom: 10px; text-transform: uppercase;
+        }
+        
+        .week-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(0, 230, 118, 0.2); 
+            border: 1px solid #00E676; color: #00E676;
+            padding: 8px 20px; border-radius: 30px;
+            font-weight: 700; font-size: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- BẢNG LỊCH HỌC --- */
+        .schedule-wrapper {
+            max-width: 1200px; margin: 0 auto;
+            background: rgba(0, 0, 0, 0.6); /* Nền kính tối màu */
+            backdrop-filter: blur(10px); /* Làm mờ video phía sau bảng */
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            width: 100%; overflow-x: auto;
+        }
+
+        .schedule-table {
+            width: 100%; border-collapse: collapse; min-width: 900px;
+        }
+
+        .schedule-table th, .schedule-table td {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 15px; text-align: center; vertical-align: middle;
+            font-size: 0.95rem; color: #eee;
+        }
+
+        /* Header bảng */
+        .schedule-table thead th {
+            background: rgba(0, 230, 118, 0.15);
+            color: #00E676; font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;
+            padding: 18px;
+        }
+
+        /* Cột Ca Học */
+        .col-time {
+            width: 100px; background: rgba(255, 235, 59, 0.1);
+            color: #FFEB3B !important; font-weight: bold;
+        }
+        .col-time i { font-size: 1.2rem; display: block; margin-bottom: 5px; }
+
+        /* Các ô nội dung */
+        .schedule-table td b { display: block; margin-bottom: 5px; color: #fff; font-size: 1rem; }
+        .schedule-table td:hover { background: rgba(255,255,255,0.1); cursor: pointer; }
+
+        /* Màu đặc biệt */
+        .free-time { color: #FF4081 !important; font-style: italic; font-weight: bold; }
+        .self-study { color: #448AFF !important; font-weight: bold; }
+
+        /* --- HIGHLIGHT HÔM NAY --- */
+        .today {
+            background: rgba(0, 230, 118, 0.15) !important;
+            border: 2px solid #00E676 !important;
+            position: relative;
+        }
+        /* Nhãn "Hôm nay" */
+        th.today::after {
+            content: "HÔM NAY";
+            display: block; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: #d32f2f; color: white; padding: 2px 8px; border-radius: 4px;
+            font-size: 0.7rem; box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .schedule-note {
+            text-align: center; color: #aaa; margin-top: 15px; font-style: italic; font-size: 0.9rem;
+        }
+
+        footer { text-align: center; color: rgba(255,255,255,0.5); padding: 30px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="video-background">
+        <source src="../images/videonen3.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <header>
+        <div class="container">
+            <div class="logo">STUDY<span class="highlight">12</span></div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Trang chủ</a></li>
+                    <li><a href="mon-hoc.html">Môn học</a></li>
+                    <li><a href="tai-lieu.html">Tài liệu</a></li>
+                    <li><a href="lich-hoc.html" class="active">Lịch học</a></li>
+                    <li><a href="ghi-chu.html">Ghi chú</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="schedule-page">
+        <div class="schedule-header">
+            <h2 class="page-title">📅 Kế Hoạch Ôn Thi Tuần Này</h2>
+            <div class="week-badge">
+                <i class="far fa-clock"></i> <span id="currentDateDisplay">Đang tải ngày...</span>
+            </div>
+        </div>
+
+        <div class="schedule-wrapper">
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Ca Học</th>
+                            <th id="day-1">Thứ 2</th>
+                            <th id="day-2">Thứ 3</th>
+                            <th id="day-3">Thứ 4</th>
+                            <th id="day-4">Thứ 5</th>
+                            <th id="day-5">Thứ 6</th>
+                            <th id="day-6">Thứ 7</th>
+                            <th id="day-0">Chủ Nhật</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="col-time"><i class="fas fa-sun"></i>Sáng<br><small>(7h-11h)</small></td>
+                            <td data-day="1"><b>Toán</b>Hàm số</td>
+                            <td data-day="2"><b>Văn</b>NLXH</td>
+                            <td data-day="3"><b>Lý</b>Dao động</td>
+                            <td data-day="4"><b>Hóa</b>Este</td>
+                            <td data-day="5"><b>Anh</b>Ngữ pháp</td>
+                            <td data-day="6"><b>Sinh</b>Di truyền</td>
+                            <td data-day="0" class="free-time">Ngủ bù 😴</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="col-time"><i class="fas fa-cloud-sun"></i>Chiều<br><small>(14h-17h)</small></td>
+                            <td data-day="1"><b>Lý</b>Luyện đề</td>
+                            <td data-day="2"><b>Toán</b>Hình Oxyz</td>
+                            <td data-day="3"><b>Anh</b>Reading</td>
+                            <td data-day="4"><b>Hóa</b>Bài tập</td>
+                            <td data-day="5"><b>Văn</b>Phân tích</td>
+                            <td data-day="6"><b>Sử/Địa</b>Lý thuyết</td>
+                            <td data-day="0" class="self-study">Tổng hợp tuần</td>
+                        </tr>
+
+                        <tr>
+                            <td class="col-time"><i class="fas fa-moon"></i>Tối<br><small>(19h-23h)</small></td>
+                            <td data-day="1">BT Toán</td>
+                            <td data-day="2">BT Lý</td>
+                            <td data-day="3">Giải đề Anh</td>
+                            <td data-day="4">BT Hóa</td>
+                            <td data-day="5">Soạn Văn</td>
+                            <td data-day="6"><b>Thi Thử</b></td>
+                            <td data-day="0">Lên lịch mới</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="schedule-note">
+            * Mẹo: Kéo sang trái/phải nếu bạn xem trên điện thoại.
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 STUDY12 - Hệ thống học tập thông minh.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Hiển thị ngày hôm nay
+            const dateDisplay = document.getElementById('currentDateDisplay');
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric' };
+            dateDisplay.innerText = "Hôm nay: " + now.toLocaleDateString('vi-VN', options);
+
+            // 2. Tô màu cột hôm nay
+            const dayIndex = now.getDay(); 
+            
+            const th = document.getElementById(`day-${dayIndex}`);
+            if(th) th.classList.add('today');
+
+            const cells = document.querySelectorAll(`td[data-day="${dayIndex}"]`);
+            cells.forEach(td => td.classList.add('today'));
+        });
+    </script>
+
+</body>
+</html>
